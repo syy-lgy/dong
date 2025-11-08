@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冬日祝福弹窗 ❄️ - GitHub Pages</title>
+    <meta name="description" content="100个美丽的冬日祝福弹窗，带有雪花动画效果">
+    <meta name="keywords" content="祝福,弹窗,雪花,动画,冬日">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❄️</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow: auto;
+            position: relative;
+        }
+
+        .winter-modal {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            border-radius: 15px;
+            padding: 15px;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: absolute;
+            z-index: 1000;
+            animation: popIn 0.5s ease-out, float 4s ease-in-out infinite;
+            border: 3px solid #42a5f5;
+            opacity: 0;
+            transform: scale(0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-header h3 {
+            color: #0d47a1;
+            font-size: 16px;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+        }
+
+        .modal-content p {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #1565c0;
+            margin-bottom: 12px;
+            word-wrap: break-word;
+        }
+
+        .winter-icon {
+            font-size: 20px;
+            margin: 6px 0;
+            color: #42a5f5;
+            animation: pulse 2s infinite;
+        }
+
+        .close-btn {
+            background: linear-gradient(45deg, #2196f3, #21cbf3);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: linear-gradient(45deg, #1976d2, #1cb5e0);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(33, 150, 243, 0.4);
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            user-select: none;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+            50% { opacity: 1; transform: scale(1.1) rotate(5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-8px) rotate(1deg); }
+            50% { transform: translateY(-4px) rotate(-1deg); }
+            75% { transform: translateY(-6px) rotate(0.5deg); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .main-title {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .info-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6));
+            color: white;
+            padding: 12px;
+            text-align: center;
+            z-index: 10000;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .github-link {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 12px;
+            z-index: 10000;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .github-link:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .winter-modal {
+                width: 250px;
+                padding: 12px;
+            }
+            .main-title {
+                font-size: 18px;
+                padding: 12px;
+            }
+            .github-link {
+                top: 60px;
+                right: 10px;
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="main-title">❄️ 冬日祝福弹窗 - 100个温暖的祝福 ❄️</h1>
+    
+    <a href="https://github.com" class="github-link" target="_blank">
+        ⭐ GitHub
+    </a>
+    
+    <div id="snow-container"></div>
+
+    <div class="info-bar">
+        🎄 已创建 <span id="modal-count">0</span> 个祝福弹窗 | 点击"关闭"按钮移除弹窗 | 刷新页面重新开始 🎄
+    </div>
+
+    <script>
+        const blessings = [
+            "愿这个冬天，你的世界充满温暖与喜悦！",
+            "雪花飘落，带去我对你的深深祝福！",
+            "冬日虽寒，愿你心中始终有阳光！",
+            "愿冬日的每一片雪花都为你带来好运！",
+            "在这个银装素裹的季节，愿你幸福安康！",
+            "愿冬日的暖阳照亮你前行的道路！",
+            "雪花纷飞，带去我最真挚的冬日问候！",
+            "愿这个冬天带给你宁静与祥和！",
+            "冬日寒冷，但祝福的心永远温暖！",
+            "愿冬日的每一天都充满欢声笑语！",
+            "雪花是冬天的信使，带去我的祝福！",
+            "愿你的冬天如童话般美丽动人！",
+            "冬日虽冷，但友谊的温度永不降低！",
+            "愿冬日的雪花为你编织最美的梦境！",
+            "在这个寒冷的季节，愿我的祝福温暖你！",
+            "愿冬日的暖炉温暖你的身心！",
+            "雪花飞舞，带去我深深的思念！",
+            "愿冬日的星空为你点亮希望！",
+            "冬日虽长，但春天的脚步已近！",
+            "愿冬日的风景带给你无限美好！",
+            "雪花晶莹，如同我对你的祝福纯净！",
+            "愿冬日的炉火温暖你的每一个夜晚！",
+            "冬日虽静，但心中充满温暖的回忆！",
+            "愿冬日的阳光洒满你的心房！",
+            "雪花飘洒，带去我最美好的祝愿！",
+            "愿冬日的寒风带走所有烦恼！",
+            "冬日虽冷，但家的温暖永存！",
+            "愿冬日的雪花带给你纯净的快乐！",
+            "冬日虽短，但祝福的话语很长！",
+            "愿冬日的霜花装饰你的窗棂！",
+            "雪花飞舞，带去我真诚的问候！",
+            "愿冬日的暖茶温暖你的双手！",
+            "冬日虽寒，但友情如阳光般温暖！",
+            "愿冬日的雪花带给你无限惊喜！",
+            "冬日虽静，但心中充满感恩！",
+            "愿冬日的风景成为你最美的回忆！",
+            "雪花飘落，带去我最深的祝福！",
+            "愿冬日的炉火照亮你的心灵！",
+            "冬日虽冷，但希望之火永不熄灭！",
+            "愿冬日的雪花带给你宁静与平和！",
+            "冬日虽长，但快乐时光更长久！",
+            "愿冬日的阳光温暖你的每一天！",
+            "雪花飞舞，带去我最美好的祈愿！",
+            "愿冬日的寒风成为过去的回忆！",
+            "冬日虽寒，但心中充满温暖！",
+            "愿冬日的雪花带给你纯净的喜悦！",
+            "冬日虽静，但爱在心中涌动！",
+            "愿冬日的风景永远留在你心中！",
+            "雪花飘洒，带去我最真诚的祝福！",
+            "愿冬日的暖炉带给你舒适与安宁！",
+            "冬日虽冷，但梦想如火般炽热！",
+            "愿冬日的雪花带给你美好的开始！",
+            "冬日虽长，但幸福时光更绵长！",
+            "愿冬日的阳光照亮你的前程！",
+            "雪花飞舞，带去我最深的思念！",
+            "愿冬日的寒风成为勇气的考验！",
+            "冬日虽寒，但心中充满希望！",
+            "愿冬日的雪花带给你宁静的时光！",
+            "冬日虽静，但心中充满感恩！",
+            "愿冬日的风景成为你最美的画卷！",
+            "雪花飘落，带去我最美好的祝愿！",
+            "愿冬日的炉火温暖你的心灵！",
+            "冬日虽冷，但友情如阳光般温暖！",
+            "愿冬日的雪花带给你纯净的快乐！",
+            "冬日虽长，但祝福的话语更长！",
+            "愿冬日的阳光洒满你的生活！",
+            "雪花飞舞，带去我最真诚的问候！",
+            "愿冬日的暖茶带给你舒适时光！",
+            "冬日虽寒，但心中充满温暖回忆！",
+            "愿冬日的雪花带给你无限惊喜！",
+            "冬日虽静，但爱在心中永存！",
+            "愿冬日的风景成为永恒的记忆！",
+            "雪花飘洒，带去我最深的祝福！",
+            "愿冬日的炉火照亮前行的道路！",
+            "冬日虽冷，但希望之光永不熄灭！",
+            "愿冬日的雪花带给你宁静与平和！",
+            "冬日虽长，但快乐时光更长久！",
+            "愿冬日的阳光温暖你的心灵！",
+            "雪花飞舞，带去我最美好的祈愿！",
+            "愿冬日的寒风成为过去的记忆！",
+            "冬日虽寒，但心中充满感恩！",
+            "愿冬日的雪花带给你纯净的喜悦！",
+            "冬日虽静，但梦想在心中绽放！",
+            "愿冬日的风景永远美丽动人！",
+            "雪花飘落，带去我最真诚的祝福！",
+            "愿冬日的暖炉带给你舒适安宁！",
+            "冬日虽冷，但友情如火般温暖！",
+            "愿冬日的雪花带给你美好开始！",
+            "冬日虽长，但幸福时光更绵长！",
+            "愿冬日的阳光照亮你的未来！",
+            "雪花飞舞，带去我最深的思念！",
+            "愿冬日的寒风成为勇气的象征！",
+            "冬日虽寒，但心中充满希望之光！",
+            "愿冬日的雪花带给你宁静时光！",
+            "冬日虽静，但感恩之心永存！",
+            "愿冬日的风景成为最美的画卷！",
+            "愿新的一年带给你无尽的欢乐！",
+            "祝你在新的征程中勇敢前行！",
+            "愿温暖的阳光永远照耀着你！",
+            "祝福你拥有最美好的每一天！",
+            "愿你的笑容如花儿般绽放！",
+            "祝你心想事成，万事如意！",
+            "愿幸福的钟声为你而响起！",
+            "祝你拥有最温馨的家庭时光！"
+        ];
+
+        const icons = ["❄️", "⛄", "☃️", "🌨️", "🧣", "🧤", "🔥", "🍂", "🎄", "🎁", "⭐", "✨", "🌟", "💫"];
+
+        function createSnowflakes() {
+            const snowContainer = document.getElementById('snow-container');
+            const snowflakeCount = 100;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = ['❄', '❅', '❆'][Math.floor(Math.random() * 3)];
+                
+                const startPosition = Math.random() * 100;
+                const fallDuration = Math.random() * 8 + 6;
+                const fallDelay = Math.random() * 8;
+                const opacity = Math.random() * 0.6 + 0.4;
+                const fontSize = Math.random() * 15 + 8;
+                
+                snowflake.style.left = `${startPosition}vw`;
+                snowflake.style.animation = `fall ${fallDuration}s linear ${fallDelay}s infinite`;
+                snowflake.style.opacity = opacity;
+                snowflake.style.fontSize = `${fontSize}px`;
+                
+                snowContainer.appendChild(snowflake);
+            }
+        }
+
+        function generateNonOverlappingPositions(count) {
+            const positions = [];
+            const gridSize = 12;
+            const takenPositions = new Set();
+            
+            for (let i = 0; i < count; i++) {
+                let attempts = 0;
+                let position;
+                
+                do {
+                    const col = Math.floor(Math.random() * gridSize);
+                    const row = Math.floor(Math.random() * gridSize);
+                    position = `${col},${row}`;
+                    attempts++;
+                    
+                    if (attempts > 100) break;
+                } while (takenPositions.has(position));
+                
+                takenPositions.add(position);
+                
+                const col = parseInt(position.split(',')[0]);
+                const row = parseInt(position.split(',')[1]);
+                
+                const left = (col / gridSize) * 90 + 5 + Math.random() * (90 / gridSize - 8);
+                const top = (row / gridSize) * 80 + 10 + Math.random() * (80 / gridSize - 8);
+                
+                positions.push({ left, top });
+            }
+            
+            return positions;
+        }
+
+        function createModal(blessing, index, position) {
+            const modal = document.createElement('div');
+            modal.className = 'winter-modal';
+            modal.id = `modal-${index}`;
+            
+            modal.style.left = `${position.left}%`;
+            modal.style.top = `${position.top}%`;
+            
+            const icon1 = icons[Math.floor(Math.random() * icons.length)];
+            const icon2 = icons[Math.floor(Math.random() * icons.length)];
+            
+            modal.innerHTML = `
+                <div class="modal-header">
+                    <h3>${icon1} 祝福 ${index + 1} ${icon2}</h3>
+                </div>
+                <div class="modal-content">
+                    <div class="winter-icon">${icon1}</div>
+                    <p>${blessing}</p>
+                    <div class="winter-icon">${icon2}</div>
+                </div>
+                <div class="modal-footer">
+                    <button class="close-btn">关闭</button>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            setTimeout(() => {
+                modal.style.opacity = '1';
+                modal.style.transform = 'scale(1)';
+            }, 50);
+            
+            updateModalCount();
+            
+            const closeBtn = modal.querySelector('.close-btn');
+            closeBtn.addEventListener('click', function() {
+                modal.style.opacity = '0';
+                modal.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    if (document.body.contains(modal)) {
+                        document.body.removeChild(modal);
+                        updateModalCount();
+                    }
+                }, 400);
+            });
+        }
+
+        function updateModalCount() {
+            const modals = document.querySelectorAll('.winter-modal');
+            document.getElementById('modal-count').textContent = modals.length;
+        }
+
+        function createAllModals() {
+            const positions = generateNonOverlappingPositions(blessings.length);
+            
+            blessings.forEach((blessing, index) => {
+                setTimeout(() => {
+                    createModal(blessing, index, positions[index]);
+                }, index * 60);
+            });
+        }
+
+        window.addEventListener('load', function() {
+            createSnowflakes();
+            setTimeout(() => {
+                createAllModals();
+            }, 1500);
+        });
+
+        // 防止页面被嵌入iframe
+        if (window.top !== window.self) {
+            window.top.location = window.self.location;
+        }
+    </script>
+</body>
+</html>
